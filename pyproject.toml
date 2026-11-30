@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hltdot"
+version = "0.1.0"
+description = "HLT-DOT client: the model generates locally, a registry server reads and stores it."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Palani-SN" }]
+keywords = ["llm", "activations", "interpretability", "transformers"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# Pinned to the versions the hlt-dot-env env runs (see reqs.txt).
+# torch: PyPI only carries the plain build, which is CPU-only on Windows. For
+# GPU generation, install the CUDA build first (see README); 2.6.0+cu126
+# satisfies the torch==2.6.0 below, so pip keeps it.
+dependencies = [
+    "torch==2.6.0",
+    "transformers==5.12.1",
+    "accelerate==1.15.0",
+    "safetensors==0.8.0",
+    "tokenizers==0.22.2",
+    "psutil==7.2.2",
+    "httpx==0.28.1",
+    "websockets==17.1",
+    "numpy==2.5.3",
+    "PyYAML==6.0.3",
+    "Jinja2==3.1.6",
+    "rich==15.0.0",
+    "zstandard==0.25.0",
+    "protobuf==7.36.1",
+]
+
+[project.scripts]
+hltdot = "hltdot.client:cli"
+
+[project.urls]
+Homepage = "https://github.com/Palani-SN/hltdot-client"
+Source = "https://github.com/Palani-SN/hltdot-client"
+Issues = "https://github.com/Palani-SN/hltdot-client/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hltdot"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/hltdot", "README.md", "reqs.txt", "pyproject.toml"]

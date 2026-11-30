@@ -1,0 +1,7 @@
+gemma_3_1b: "google/gemma-3-1b-it" # GATED — accept Google's Gemma license on the model page
+llama_3p2_1b: "meta-llama/Llama-3.2-1B-Instruct" # GATED — accept Meta's Llama license on the model page
+qwen_3_1p7b: "Qwen/Qwen3-1.7B" # ungated, Apache-2.0
+mistral_7b: "mistralai/Mistral-7B-Instruct-v0.3" # ungated, Apache-2.0
+glm_4_9b_0414: "zai-org/GLM-4-9B-0414" # ungated, MIT; ~9.4B -> bfloat16 (~19GB)
+gemma_3_12b: "google/gemma-3-12b-it" # GATED — accept Google's Gemma license; exceeds 24GB VRAM in bf16, auto-offloads overflow layers to CPU RAM via device_map="auto"
+gpt_oss_20b: "openai/gpt-oss-20b" # ungated, Apache-2.0; 21B MoE shipped in MXFP4 -- without triton>=3.4 + kernels it is dequantized to bfloat16 (~42GB), so use a >=48GB GPU

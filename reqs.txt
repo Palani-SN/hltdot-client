@@ -1,0 +1,29 @@
+# The client's dependencies, pinned to the versions the hlt-dot-env env runs.
+# The model generates here, so this half is the heavy one: torch alone is a
+# multi-GB download on a fresh env.
+#
+# torch is pinned to the CUDA 12.6 build and taken from PyTorch's own index:
+# PyPI's plain torch==2.6.0 is the CPU wheel, which installs and imports
+# happily and then generates on the CPU, many times slower with no error to
+# say so. The CUDA runtime and cuDNN ship inside this wheel -- the machine
+# needs only an NVIDIA driver, no CUDA toolkit. It also runs with no GPU.
+# cu126 rather than cu124: PyTorch is phasing out the 12.4 wheels.
+# ../server/run.bat installs torch on its own, first, with --index-url; the
+# line below is for a plain `pip install -r reqs.txt`.
+# For a deliberately CPU-only env, drop both lines and use torch==2.6.0.
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.6.0+cu126
+transformers==5.12.1
+accelerate==1.15.0    # device_map="auto", offloading what will not fit on the GPU
+safetensors==0.8.0
+tokenizers==0.22.2
+psutil==7.2.2         # how much host RAM is free, for max_memory
+
+httpx==0.28.1         # /sessions and /models
+websockets==17.1      # the classification stream
+numpy==2.5.3
+PyYAML==6.0.3         # models.yml
+Jinja2==3.1.6         # the tokenizers' chat templates
+rich==15.0.0          # the readings, and the registry chooser
+zstandard==0.25.0     # the activation frames are compressed
+protobuf==7.36.1      # protocol.py builds its descriptors at import

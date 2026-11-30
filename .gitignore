@@ -1,0 +1,14 @@
+# per-machine state the client writes next to itself
+.device_id
+registries.json
+
+# build and packaging output
+dist/
+build/
+*.egg-info/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
