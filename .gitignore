@@ -12,3 +12,6 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+
+# raw VHS recordings; docs/*.gif are the shrunk copies the README shows
+docs/raw/

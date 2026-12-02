@@ -14,7 +14,8 @@ kept in .device_id. Nothing about the machine is sent, so the sessions it
 stores name no one.
 
 usage (from any folder, once installed; `python -m hltdot` works too):
-  hltdot                                    type prompts at '> ' (/reset, empty line exits)
+  hltdot                                    choose a model, then a registry; type prompts at '> ' (/reset, empty line exits)
+  hltdot --model gemma_3_1b                 that model, no model list: only the registry is asked
   hltdot --replay                           replay every conversation in convo/
   hltdot --replay convo.loss_and_grief      replay one of them
   hltdot --replay demo.a_long_day_base      replay a demo conversation shipped with the package
@@ -61,6 +62,7 @@ from . import protocol as proto
 HERE = Path(__file__).resolve().parent
 CONVO = HERE / "convo"
 MODELS = yaml.safe_load((HERE / "models.yml").read_text(encoding="utf-8"))
+DEFAULT_MODEL = "gemma_3_1b"                        # no --model and no terminal to choose at
 REGISTRIES = HERE / "registries.json"               # the registries this machine knows
 DEFAULT_REGISTRY = "http://127.0.0.1:8000"          # written on first run, so a local server just works
 DEVICE = HERE / ".device_id"                        # this machine's identity, made on first run
@@ -202,17 +204,20 @@ def read_key():
     return None
 
 
-def choose_registry(registries, purpose):
-    """The registry this run uses: ▶ marks the one under the cursor, ↑/↓ move
-    it, Enter picks it. One registry is no question, and neither is a run with
-    no terminal to ask at (a piped --replay), which takes the first."""
-    index = 0
-    if len(registries) > 1 and sys.stdin.isatty() and sys.stdout.isatty():
+def choose(what, purpose, options, labels=None, start=0):
+    """One of `options`, picked in the terminal: ▶ marks the one under the
+    cursor (at `start` to begin with), ↑/↓ move it, Enter picks it. One option
+    is no question, and neither is a run with no terminal to ask at (a piped
+    --replay), which takes the one at `start`. `labels`: what each option is
+    shown as, when not the option itself."""
+    labels = labels or options
+    index = start
+    if len(options) > 1 and sys.stdin.isatty() and sys.stdout.isatty():
         def view():
-            rows = [f"[bold]choose registry[/bold] [dim]({purpose}; ↑/↓, then Enter)[/dim]"]
-            for i, url in enumerate(registries):
-                rows.append(f" [green]▶[/green] [bold]{escape(url)}[/bold]" if i == index
-                            else f"   [dim]{escape(url)}[/dim]")
+            rows = [f"[bold]choose {what}[/bold] [dim]({purpose}; ↑/↓, then Enter)[/dim]"]
+            for i, label in enumerate(labels):
+                rows.append(f" [green]▶[/green] [bold]{escape(label)}[/bold]" if i == index
+                            else f"   [dim]{escape(label)}[/dim]")
             return "\n".join(rows)
 
         # transient: the menu is replaced by the one line naming what was picked
@@ -222,12 +227,26 @@ def choose_registry(registries, purpose):
                 if key == "enter":
                     break
                 if key == "quit":
-                    raise SystemExit("no registry chosen")
+                    raise SystemExit(f"no {what} chosen")
                 if key in ("up", "down"):
-                    index = (index + (1 if key == "down" else -1)) % len(registries)
+                    index = (index + (1 if key == "down" else -1)) % len(options)
                     live.update(view(), refresh=True)
-    console.print(f"[dim]registry:[/dim] {escape(registries[index])}")
-    return registries[index]
+    console.print(f"[dim]{what}:[/dim] {escape(labels[index])}")
+    return options[index]
+
+
+def choose_registry(registries, purpose):
+    """The registry this run uses; with no terminal to ask at, the first."""
+    return choose("registry", purpose, registries)
+
+
+def choose_model():
+    """The models.yml key this run generates with, when --model does not name
+    one; with no terminal to ask at, DEFAULT_MODEL."""
+    keys = list(MODELS)
+    width = max(map(len, keys))
+    return choose("model", "generates on this machine", keys,
+                  [f"{k:<{width}}  {MODELS[k]}" for k in keys], keys.index(DEFAULT_MODEL))
 
 
 # =============================================================================
@@ -831,6 +850,9 @@ async def main(args):
             conv["system"] = chosen
     mode = "debug" if args.debug else "info" if args.info else None
     system = args.sessions or args.clear
+    # no --model: asked first, then the registry; --sessions/--clear load no model
+    if not system and args.model is None:
+        args.model = choose_model()
     # asked before the model is loaded, so the wait is not spent on the wrong registry;
     # --to names it instead, so a run of many replays (sweep.bat) asks only once
     if args.to:
@@ -881,8 +903,9 @@ def cli():
                     help=f"replay a scripted conversation instead of typing prompts: a dotted name "
                          f"or a path to a .json; on its own, every conversation in convo/. "
                          f"Available: {convo}")
-    ap.add_argument("--model", default="gemma_3_1b", choices=MODELS, metavar="KEY",
-                    help=f"key from models.yml (default gemma_3_1b): {', '.join(MODELS)}")
+    ap.add_argument("--model", choices=MODELS, metavar="KEY",
+                    help=f"key from models.yml: {', '.join(MODELS)}. Without it, the model is "
+                         f"chosen from a list (or {DEFAULT_MODEL}, when there is no terminal to ask at)")
     ap.add_argument("--system", metavar="PROMPT",
                     help=f"the system prompt: a preset ({', '.join(SYSTEM_PRESETS)}), a path to a text "
                          "file holding it, or the text itself in quotes. For typed prompts (default "

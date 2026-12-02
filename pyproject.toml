@@ -49,4 +49,4 @@ Issues = "https://github.com/Palani-SN/hltdot-client/issues"
 packages = ["src/hltdot"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/hltdot", "README.md", "reqs.txt", "pyproject.toml"]
+include = ["src/hltdot", "README.md", "CONTRIBUTING.md", "reqs.txt", "pyproject.toml"]
