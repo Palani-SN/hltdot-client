@@ -7,6 +7,12 @@ The HLT-DOT client. A language model runs on your machine. Each prompt you give 
 
 You need an HLT-DOT registry server to stream to. By default the client uses one on your own machine at `http://127.0.0.1:8000`.
 
+## Demo video
+
+[![HLT-DOT walkthrough on YouTube](https://img.youtube.com/vi/nq9tqjvtFxI/hqdefault.jpg)](https://youtu.be/nq9tqjvtFxI)
+
+A narrated walkthrough (3:41) of the server's view of the sessions in the GIFs below: the emotion and persona timeline, per-prompt composition cards, and a watchlist rule checked against two runs. [Watch on YouTube](https://youtu.be/nq9tqjvtFxI).
+
 ## Quick start
 
 ### 1. Create an environment
@@ -91,7 +97,7 @@ You choose a model, then a registry, with ↑/↓ and Enter. Then type a prompt 
 hltdot --model gemma_3_1b --replay demo.afraid --info
 ```
 
-![hltdot --replay demo.afraid --info: a ✓ after each sentence the server read](https://raw.githubusercontent.com/Palani-SN/hltdot-client/main/docs/info.gif)
+![hltdot --replay demo.afraid --info: a ✓ after each sentence the server read](docs/info.gif)
 
 **See the emotion and persona readings** for each sentence:
 
@@ -99,7 +105,7 @@ hltdot --model gemma_3_1b --replay demo.afraid --info
 hltdot --model gemma_3_1b --replay demo.afraid --debug
 ```
 
-![hltdot --replay demo.afraid --debug: the top emotions and persona traits under each sentence](https://raw.githubusercontent.com/Palani-SN/hltdot-client/main/docs/debug.gif)
+![hltdot --replay demo.afraid --debug: the top emotions and persona traits under each sentence](docs/debug.gif)
 
 `--info` and `--debug` are alternatives. Use one or the other, not both.
 
