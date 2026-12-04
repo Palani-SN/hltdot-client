@@ -209,3 +209,11 @@ The client keeps its files in the folder where the package is installed (`hltdot
 | `.device_id` | this machine's random device id; created on first run |
 
 When you pass a relative path to `--replay` or `--system`, it is looked up in the current folder first, then in the package folder.
+
+## Related research
+
+The emotion and persona readings HLT-DOT shows come from this research. Both studies run the same seven models that `--model` offers.
+
+- **[Cross-Model Generalization of Emotion-Vector Activation Monitoring](https://palani-sn.github.io/LLM3/Analysis.html).** Does reading 13 emotions from a model's internal states, one sentence at a time, behave the same across models? Across the seven models, the prompts' positive or negative tone was read the same way in most models. Removing the emotion signal from the model cut the emotion range by 63–83% in every model, and removing the same amount of non-emotion signal did not. Smaller models (1–2B) showed a wider emotion range than larger ones (7B and up).
+- **[Cross-Model Generalization of Persona-Vector Monitoring](https://palani-sn.github.io/LLM4/Analysis.html).** Does reading 16 persona traits (8 opposing pairs) carry over between models? When the user showed a persona, the matching trait rose in all seven models, and 86% of effects had the same direction in every conversation. A persona set in the system prompt registered more strongly in larger models, and faded over a 10-turn conversation, keeping 13–61% of its first-turn strength by turn 10.
+
