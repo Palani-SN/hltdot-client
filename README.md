@@ -97,7 +97,7 @@ You choose a model, then a registry, with ↑/↓ and Enter. Then type a prompt 
 hltdot --model gemma_3_1b --replay demo.afraid --info
 ```
 
-![hltdot --replay demo.afraid --info: a ✓ after each sentence the server read](docs/info.gif)
+![hltdot --replay demo.afraid --info: a ✓ after each sentence the server read](https://raw.githubusercontent.com/Palani-SN/hltdot-client/main/docs/info.gif)
 
 **See the emotion and persona readings** for each sentence:
 
@@ -105,7 +105,7 @@ hltdot --model gemma_3_1b --replay demo.afraid --info
 hltdot --model gemma_3_1b --replay demo.afraid --debug
 ```
 
-![hltdot --replay demo.afraid --debug: the top emotions and persona traits under each sentence](docs/debug.gif)
+![hltdot --replay demo.afraid --debug: the top emotions and persona traits under each sentence](https://raw.githubusercontent.com/Palani-SN/hltdot-client/main/docs/debug.gif)
 
 `--info` and `--debug` are alternatives. Use one or the other, not both.
 
