@@ -188,11 +188,16 @@ def read_key():
         saved = termios.tcgetattr(fd)
         try:
             tty.setraw(fd)
-            ch = sys.stdin.read(1)
+            # os.read, not sys.stdin.read: sys.stdin is buffered, so reading one
+            # character pulls an arrow's whole escape sequence into Python's buffer,
+            # select() then sees nothing left on the fd, and the arrow reads as ESC
+            ch = os.read(fd, 1).decode(errors="ignore")
             if ch == "\x1b":                         # an arrow's escape sequence, or ESC alone
                 if not select.select([fd], [], [], 0.05)[0]:
                     return "quit"
-                return {"[A": "up", "[B": "down"}.get(sys.stdin.read(2))
+                seq = os.read(fd, 2).decode(errors="ignore")
+                # ESC [ A / ESC [ B, or ESC O A / ESC O B in application cursor mode
+                return {"A": "up", "B": "down"}.get(seq[1:]) if seq[:1] in ("[", "O") else None
         finally:
             termios.tcsetattr(fd, termios.TCSADRAIN, saved)
     if ch == "\x03":
