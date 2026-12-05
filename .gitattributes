@@ -1,0 +1,3 @@
+# keep each script runnable on its own OS, whatever core.autocrlf is set to
+*.sh  text eol=lf
+*.bat text eol=crlf
