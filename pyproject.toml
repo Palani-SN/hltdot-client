@@ -16,7 +16,7 @@ classifiers = [
     "Environment :: Console",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
-# Pinned to the versions the hlt-dot-env env runs (see reqs.txt).
+# Pinned to the versions the hlt-dot-client env runs (see reqs.txt).
 # torch: PyPI only carries the plain build, which is CPU-only on Windows. For
 # GPU generation, install the CUDA build first (see README); 2.6.0+cu126
 # satisfies the torch==2.6.0 below, so pip keeps it.

@@ -3,7 +3,7 @@
 # ===== Settings: edit these before use ==================================================
 HF_TOKEN="PASTE_YOUR_HF_TOKEN_HERE"     # Hugging Face API key (huggingface.co/settings/tokens)
 REGISTRY_ADDRESS="127.0.0.1:8000"       # the HLT-DOT registry server, HOST:PORT
-ENV_NAME="hlt-dot-env"                  # the conda environment to create and use
+ENV_NAME="hlt-dot-client"                  # the conda environment to create and use
 # Do not commit this file with a real key in it.
 # ========================================================================================
 
@@ -13,7 +13,7 @@ ENV_NAME="hlt-dot-env"                  # the conda environment to create and us
 #   bash execute.sh [--setup] [--run REPLAY] [--clear] [options]
 #
 # Steps (give any combination; they always run in this order):
-#   --setup            1 conda env "hlt-dot-env" (installs Miniforge first if conda is missing)
+#   --setup            1 conda env "hlt-dot-client" (installs Miniforge first if conda is missing)
 #                      2 the CUDA build of torch, when an NVIDIA GPU is found
 #                      3 hltdot from PyPI
 #                      4 save the registry address

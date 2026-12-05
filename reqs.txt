@@ -1,4 +1,4 @@
-# The client's dependencies, pinned to the versions the hlt-dot-env env runs.
+# The client's dependencies, pinned to the versions the hlt-dot-client env runs.
 # The model generates here, so this half is the heavy one: torch alone is a
 # multi-GB download on a fresh env.
 #
